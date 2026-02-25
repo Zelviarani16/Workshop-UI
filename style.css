@@ -1,0 +1,273 @@
+/* VARIABLES */
+:root {
+  --red: #F5385D;
+  --red-dark: #d42a4e;
+  --text: #1a1a2e;
+  --text-muted: #999;
+  --border: #eee;
+  --white: #fff;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f3ff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden { display: none !important; }
+
+/* 
+   CARD - Default: Desktop (dua kolom berdampingan)
+ */
+.card {
+  display: flex;
+  flex-direction: row;         /* Desktop: kiri-kanan */
+  width: 860px;
+  min-height: 510px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(245, 56, 93, 0.12);
+  background: var(--white);
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 
+   PANEL KIRI - Default: Desktop (42% lebar)
+ */
+.panel-left {
+  width: 42%;
+  background: linear-gradient(160deg, #ff8fa3 0%, var(--red) 50%, #c2185b 100%);
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+.c1 { width: 220px; height: 220px; top: -60px;  right: -60px; }
+.c2 { width: 160px; height: 160px; bottom: 20px; left: -40px; }
+.c3 { width: 100px; height: 100px; top: 45%;    left: 55%; background: rgba(255,255,255,0.1); }
+
+.brand {
+  font-size: 1rem; font-weight: 700;
+  color: white; letter-spacing: 0.5px;
+  position: relative; z-index: 1;
+}
+
+.left-text h1 {
+  font-size: 2.8rem; font-weight: 800;
+  color: white; line-height: 1.15;
+  margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+
+.left-text p {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem; line-height: 1.6;
+  position: relative; z-index: 1;
+}
+
+/* 
+   PANEL KANAN - Default: Desktop (58% lebar)
+ */
+.panel-right {
+  width: 58%;
+  padding: 52px 56px;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+}
+
+#loginView,
+#successView {
+  width: 100%;
+}
+
+/* 
+   SHARED FORM COMPONENTS
+ */
+h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-bottom: 24px;
+}
+
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--text); margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--red);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 56, 93, 0.08);
+}
+
+.form-group input::placeholder { color: #ccc; }
+
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 40px; }
+
+.toggle-btn {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  font-size: 0.85rem; opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.toggle-btn:hover { opacity: 1; }
+
+.form-options {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.remember {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; color: var(--text-muted); cursor: pointer;
+}
+.remember input[type="checkbox"] { accent-color: var(--red); }
+
+.forgot {
+  font-size: 0.78rem; color: var(--text-muted); text-decoration: none;
+}
+.forgot:hover { color: var(--red); }
+
+.btn-primary {
+  width: 100%; padding: 13px;
+  background: var(--red); color: white;
+  border: none; border-radius: 30px;
+  font-size: 0.95rem; font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer; transition: all 0.25s ease;
+  display: flex; align-items: center;
+  justify-content: center; gap: 6px;
+}
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245, 56, 93, 0.35);
+}
+
+.btn-loader { animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.alt-text {
+  text-align: center; margin-top: 18px;
+  font-size: 0.8rem; color: var(--text-muted);
+}
+.alt-text a { color: var(--red); font-weight: 600; text-decoration: none; }
+
+/* Success */
+.success-icon { font-size: 2.4rem; margin-bottom: 10px; }
+
+.result-card {
+  background: #fff8f9;
+  border: 1.5px solid #fdd;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 16px 0 20px;
+}
+.result-row {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid #fce8eb;
+  font-size: 0.82rem;
+}
+.result-row:last-child { border-bottom: none; }
+.r-label { color: var(--text-muted); }
+.r-value { font-weight: 600; color: var(--text); }
+
+/* 
+   MEDIA QUERIES - MOBILE (max-width: 700px)
+   Di sini layout BERUBAH jadi atas-bawah
+*/
+@media (max-width: 700px) {
+
+  body {
+    background: var(--white);
+    align-items: flex-start;
+  }
+
+  /* Card jadi 1 kolom, full lebar */
+  .card {
+    flex-direction: column;  /* Ubah: kiri-kanan → atas-bawah */
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Panel kiri jadi header atas */
+  .panel-left {
+    width: 100%;             /* Full lebar */
+    height: 200px;           /* Tinggi fixed */
+    padding: 28px 24px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+  }
+
+  .left-text h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0;
+  }
+
+  .left-text p { display: none; } /* Sembunyikan paragraf di mobile */
+
+  /* Panel kanan jadi body bawah */
+  .panel-right {
+    width: 100%;             /* Full lebar */
+    padding: 36px 24px 40px;
+    align-items: flex-start;
+  }
+
+  h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 400px) {
+  .panel-left { height: 175px; }
+  .panel-right { padding: 28px 20px 36px; }
+}

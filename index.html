@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Portal Mahasiswa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Panel Kiri (Desktop) / Header (Mobile) -->
+    <div class="panel-left">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="deco-circle c3"></div>
+      <div class="brand">EduPortal</div>
+      <div class="left-text">
+        <h1>Welcome<br/>Back!</h1>
+        <p>Masuk dan akses semua materi kuliah, tugas, dan nilai kamu.</p>
+      </div>
+    </div>
+
+    <!-- Panel Kanan (Desktop) / Body (Mobile) -->
+    <div class="panel-right">
+
+      <!-- Login View -->
+      <div id="loginView">
+        <h2>Login</h2>
+        <p class="subtitle">Welcome back! Please login to your account.</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>User Name</label>
+            <input type="text" id="username" placeholder="username@gmail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="password" placeholder="••••••••" required />
+              <button type="button" class="toggle-btn" data-target="password">👁</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" id="rememberMe" />
+              Remember Me
+            </label>
+            <a href="#" class="forgot">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span class="btn-text">Login</span>
+            <span class="btn-loader hidden">⟳</span>
+          </button>
+
+          <p class="alt-text">Don't have an account? <a href="#">Sign Up</a></p>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div id="successView" class="hidden">
+        <h2>Login Berhasil!</h2>
+        <p class="subtitle">Selamat datang kembali</p>
+
+        <div class="result-card">
+          <div class="result-row">
+            <span class="r-label">Username</span>
+            <span class="r-value" id="dispUser">-</span>
+          </div>
+          <div class="result-row">
+            <span class="r-label">Remember Me</span>
+            <span class="r-value" id="dispRemember">-</span>
+          </div>
+          <div class="result-row">
+            <span class="r-label">Waktu Login</span>
+            <span class="r-value" id="dispTime">-</span>
+          </div>
+          <div class="result-row">
+            <span class="r-label">Status</span>
+            <span class="r-value">Aktif</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="logoutBtn">Keluar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
